@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   try {
     // Basic security check (Make.com should send this token in headers or body)
     const authHeader = req.headers.get('authorization');
-    const expectedToken = \`Bearer \${process.env.WEBHOOK_SECRET}\`;
+    const expectedToken = `Bearer ${process.env.WEBHOOK_SECRET}`;
     
     if (process.env.WEBHOOK_SECRET && authHeader !== expectedToken) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
